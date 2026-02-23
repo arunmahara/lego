@@ -1,0 +1,235 @@
+.dialog-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  animation: overlayFadeIn 0.2s ease;
+}
+
+@keyframes overlayFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUpSpring {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.dialog-card {
+  background: rgba(45, 45, 45, 0.85);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  width: 480px;
+  max-width: 90vw;
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: 24px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+  animation: slideUpSpring 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.dialog-card::-webkit-scrollbar {
+  width: 4px;
+}
+
+.dialog-card::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 2px;
+}
+
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.dialog-header h2 {
+  color: #F2CD37;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.dialog-close {
+  background: none;
+  border: none;
+  color: #777;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 4px;
+  line-height: 1;
+  transition: color 0.15s, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.dialog-close:hover {
+  color: #FFF;
+  transform: scale(1.1) rotate(90deg);
+}
+
+.dialog-section {
+  margin-bottom: 20px;
+}
+
+.dialog-section h3 {
+  color: #999;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.save-row {
+  display: flex;
+  gap: 8px;
+}
+
+@keyframes inputGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 1px rgba(242, 205, 55, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 0 2px rgba(242, 205, 55, 0.5), 0 0 8px rgba(242, 205, 55, 0.15);
+  }
+}
+
+.save-input {
+  flex: 1;
+  background: #353535;
+  border: 1px solid #4a4a4a;
+  border-radius: 6px;
+  padding: 8px 12px;
+  color: #EEE;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.3s;
+}
+
+.save-input:focus {
+  border-color: #F2CD37;
+  animation: inputGlow 2s ease-in-out infinite;
+}
+
+.dialog-btn {
+  background: #3a3a3a;
+  color: #DDD;
+  border: 1px solid #4a4a4a;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.dialog-btn:hover {
+  background: #4a4a4a;
+  transform: scale(1.03);
+}
+
+.dialog-btn:active {
+  transform: scale(0.97);
+}
+
+.dialog-btn.primary {
+  background: #F2CD37;
+  color: #1B2A34;
+  border-color: #d4b52e;
+  font-weight: 600;
+}
+
+.dialog-btn.primary:hover {
+  background: #f5d654;
+}
+
+.dialog-btn.danger:hover {
+  background: #B40000;
+  border-color: #B40000;
+  color: #FFF;
+}
+
+.empty-text {
+  color: #777;
+  font-size: 13px;
+  font-style: italic;
+}
+
+.project-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+@keyframes itemSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.project-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #353535;
+  border-radius: 6px;
+  padding: 10px 12px;
+  transition: background 0.15s, transform 0.15s;
+  animation: itemSlideIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.project-item:nth-child(1) { animation-delay: 0ms; }
+.project-item:nth-child(2) { animation-delay: 50ms; }
+.project-item:nth-child(3) { animation-delay: 100ms; }
+.project-item:nth-child(4) { animation-delay: 150ms; }
+.project-item:nth-child(5) { animation-delay: 200ms; }
+
+.project-item:hover {
+  background: #3e3e3e;
+}
+
+.project-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.project-name {
+  color: #EEE;
+  font-size: 14px;
+}
+
+.project-meta {
+  color: #777;
+  font-size: 11px;
+}
+
+.project-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.import-export-row {
+  display: flex;
+  gap: 8px;
+}

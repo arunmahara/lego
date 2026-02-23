@@ -1,0 +1,344 @@
+.toolbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 48px;
+  background: linear-gradient(180deg, #2D2D2D 0%, #262626 100%);
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  gap: 16px;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+  border-bottom: 2px solid transparent;
+  background-clip: padding-box;
+  position: relative;
+}
+
+/* Animated bottom border shimmer */
+.toolbar::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #B40000, #FE8A18, #F2CD37, #237841, #0055BF, #B40000);
+  background-size: 200% 100%;
+  animation: toolbarShimmer 4s linear infinite;
+}
+
+@keyframes toolbarShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.toolbar {
+  position: fixed;
+}
+
+.toolbar-title {
+  user-select: none;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+}
+
+.toolbar-title-lego {
+  color: #F2CD37;
+  font-weight: 900;
+  transition: filter 0.3s;
+}
+
+.toolbar-title-lego:hover {
+  filter: brightness(1.2);
+}
+
+.toolbar-title-builder {
+  color: #999;
+  font-weight: 400;
+}
+
+.toolbar-group {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.toolbar-group + .toolbar-group {
+  padding-left: 12px;
+  border-left: 2px dotted #444;
+}
+
+.toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #3a3a3a;
+  color: #DDD;
+  border: 1px solid #4a4a4a;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    transform 0.25s var(--spring-bounce, cubic-bezier(0.34, 1.56, 0.64, 1)),
+    box-shadow 0.2s;
+  user-select: none;
+}
+
+.toolbar-btn-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.toolbar-btn-label {
+  white-space: nowrap;
+}
+
+.toolbar-btn:hover:not(:disabled) {
+  background: #4a4a4a;
+  border-color: #666;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+.toolbar-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.toolbar-btn.active {
+  background: var(--mode-color, #F2CD37);
+  color: #FFF;
+  border-color: var(--mode-color, #d4b52e);
+  font-weight: 600;
+  transform: scale(1.05);
+  box-shadow: 0 0 12px var(--mode-color-glow, rgba(242, 205, 55, 0.3));
+}
+
+.toolbar-btn.active:hover {
+  transform: scale(1.07);
+}
+
+.toolbar-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.toolbar-home-btn {
+  padding: 6px 8px !important;
+  background: transparent !important;
+  border-color: transparent !important;
+}
+
+.toolbar-home-btn:hover:not(:disabled) {
+  background: #4a4a4a !important;
+  border-color: #666 !important;
+}
+
+/* Unsaved changes dialog */
+.unsaved-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 500;
+  backdrop-filter: blur(8px);
+}
+
+.unsaved-dialog {
+  background: rgba(45, 45, 45, 0.85);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 24px;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  animation: slideUpSpring 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes slideUpSpring {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.unsaved-title {
+  color: #F2CD37;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.unsaved-message {
+  color: #BBB;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0 0 20px;
+}
+
+.unsaved-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.unsaved-btn {
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid #4a4a4a;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.unsaved-btn:hover {
+  transform: scale(1.03);
+}
+
+.unsaved-btn:active {
+  transform: scale(0.97);
+}
+
+.unsaved-btn.save {
+  background: #F2CD37;
+  color: #1B2A34;
+  border-color: #d4b52e;
+  font-weight: 600;
+}
+
+.unsaved-btn.save:hover {
+  background: #f5d654;
+}
+
+.unsaved-btn.leave {
+  background: #3a3a3a;
+  color: #DDD;
+}
+
+.unsaved-btn.leave:hover {
+  background: #4a4a4a;
+  border-color: #666;
+}
+
+.unsaved-btn.cancel {
+  background: transparent;
+  color: #999;
+  border-color: transparent;
+}
+
+.unsaved-btn.cancel:hover {
+  color: #DDD;
+  background: #3a3a3a;
+}
+
+.grid-size-control {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.grid-size-label {
+  color: #999;
+  font-size: 13px;
+  margin-right: 2px;
+  user-select: none;
+}
+
+.grid-size-input {
+  width: 48px;
+  text-align: center;
+  background: #353535;
+  border: 1px solid #4a4a4a;
+  color: #EEE;
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: inherit;
+  padding: 4px 2px;
+  -moz-appearance: textfield;
+}
+
+.grid-size-input::-webkit-inner-spin-button,
+.grid-size-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.grid-size-input:focus {
+  outline: none;
+  border-color: #F2CD37;
+}
+
+.grid-size-btn {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #3a3a3a;
+  color: #DDD;
+  border: 1px solid #4a4a4a;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  transition: background 0.15s, border-color 0.15s;
+  user-select: none;
+}
+
+.grid-size-btn:hover:not(:disabled) {
+  background: #4a4a4a;
+  border-color: #666;
+}
+
+.grid-size-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (max-width: 768px) {
+  .toolbar {
+    gap: 8px;
+    padding: 0 8px;
+  }
+
+  .toolbar-title {
+    font-size: 14px;
+  }
+
+  .toolbar-btn {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+
+  .toolbar-btn-label {
+    display: none;
+  }
+
+  .grid-size-label {
+    display: none;
+  }
+
+  .toolbar-group + .toolbar-group {
+    padding-left: 8px;
+  }
+}

@@ -1,0 +1,72 @@
+.layout-presets {
+  position: relative;
+}
+
+.layout-presets-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 160px;
+  background: rgba(45, 45, 45, 0.95);
+  backdrop-filter: blur(12px);
+  border: 1px solid #4a4a4a;
+  border-radius: 10px;
+  padding: 4px;
+  z-index: 200;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  animation: dropdownIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes dropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.layout-preset-option {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #DDD;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition:
+    background 0.15s,
+    transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.layout-preset-option:hover {
+  background: #3a3a3a;
+  transform: scale(1.02);
+}
+
+.layout-preset-option:active {
+  transform: scale(0.98);
+}
+
+.layout-preset-label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.layout-preset-desc {
+  font-size: 11px;
+  color: #888;
+}
+
+@media (max-width: 768px) {
+  .layout-presets {
+    display: none;
+  }
+}

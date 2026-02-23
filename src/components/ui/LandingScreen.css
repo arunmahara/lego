@@ -1,0 +1,249 @@
+.landing-screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 500;
+  background: #0a0a1e;
+}
+
+.landing-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(10, 10, 30, 0.4) 0%, rgba(10, 10, 30, 0.85) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.landing-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.landing-title {
+  font-size: 64px;
+  margin-bottom: 8px;
+  line-height: 1;
+}
+
+/* LEGO — rainbow gradient shimmer */
+.title-lego {
+  display: block;
+  font-weight: 900;
+  letter-spacing: 6px;
+  background: linear-gradient(90deg, #F2CD37, #FE8A18, #B40000, #0055BF, #F2CD37);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s linear infinite;
+  filter: drop-shadow(2px 3px 0 rgba(0, 0, 0, 0.4));
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Builder — staggered letter fade-in */
+.title-builder {
+  display: block;
+  color: #DDD;
+  font-weight: 300;
+  font-size: 36px;
+  letter-spacing: 10px;
+  text-transform: uppercase;
+}
+
+.builder-letter {
+  display: inline-block;
+  opacity: 0;
+  animation: letterIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes letterIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* Subtitle — glow pulse */
+.landing-subtitle {
+  color: #8899AA;
+  font-size: 16px;
+  margin-bottom: 48px;
+  font-weight: 300;
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    text-shadow: 0 0 8px rgba(136, 153, 170, 0);
+  }
+  50% {
+    text-shadow: 0 0 16px rgba(136, 153, 170, 0.4), 0 0 32px rgba(136, 153, 170, 0.15);
+  }
+}
+
+/* Actions */
+.landing-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+
+/* Buttons — spring entrance */
+.landing-btn {
+  padding: 16px 40px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 2px solid transparent;
+  opacity: 0;
+  transform: translateY(24px);
+  animation: springIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s;
+}
+
+@keyframes springIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.landing-btn:hover {
+  transform: translateY(-2px) scale(1.05) rotate(0.5deg);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
+}
+
+.landing-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.landing-btn.primary {
+  background: #F2CD37;
+  color: #1B2A34;
+  border-color: #d4b52e;
+}
+
+.landing-btn.primary:hover {
+  background: #f5d654;
+  box-shadow: 0 8px 28px rgba(242, 205, 55, 0.3);
+}
+
+.landing-btn.secondary {
+  background: rgba(255, 255, 255, 0.06);
+  color: #CCC;
+  border-color: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+}
+
+.landing-btn.secondary:hover {
+  border-color: #F2CD37;
+  color: #F2CD37;
+  background: rgba(242, 205, 55, 0.08);
+}
+
+/* Hint */
+.landing-hint {
+  color: #556677;
+  font-size: 13px;
+  font-weight: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.hint-icon {
+  display: inline-block;
+  animation: bob 2s ease-in-out infinite;
+  font-size: 10px;
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* Floating brick silhouettes — CSS fallback decoration */
+.landing-screen::before,
+.landing-screen::after {
+  content: '';
+  position: absolute;
+  border-radius: 6px;
+  opacity: 0.04;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.landing-screen::before {
+  width: 80px;
+  height: 40px;
+  background: #F2CD37;
+  top: 20%;
+  left: 12%;
+  animation: floatBrick 8s ease-in-out infinite;
+}
+
+.landing-screen::after {
+  width: 60px;
+  height: 30px;
+  background: #B40000;
+  bottom: 25%;
+  right: 15%;
+  animation: floatBrick 10s ease-in-out infinite reverse;
+}
+
+@keyframes floatBrick {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-20px) rotate(5deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(-3deg);
+  }
+  75% {
+    transform: translateY(-25px) rotate(2deg);
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .landing-title {
+    font-size: 42px;
+  }
+
+  .title-builder {
+    font-size: 24px;
+    letter-spacing: 6px;
+  }
+
+  .landing-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .landing-btn {
+    width: 260px;
+  }
+}

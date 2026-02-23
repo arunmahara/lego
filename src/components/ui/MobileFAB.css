@@ -1,0 +1,111 @@
+.mobile-fab-container {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 150;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 768px) {
+  .mobile-fab-container {
+    display: flex;
+  }
+}
+
+@keyframes fabPulse {
+  0%, 100% {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4), 0 0 0 0 rgba(242, 205, 55, 0.3);
+  }
+  50% {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4), 0 0 0 8px rgba(242, 205, 55, 0);
+  }
+}
+
+.fab-main {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #F2CD37;
+  color: #1B2A34;
+  border: none;
+  font-size: 28px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background 0.2s,
+    box-shadow 0.2s;
+  animation: fabPulse 3s ease-in-out infinite;
+}
+
+.fab-main:hover {
+  transform: scale(1.1);
+}
+
+.fab-main:active {
+  transform: scale(0.92);
+}
+
+.fab-main.open {
+  background: #555;
+  color: #EEE;
+  transform: rotate(45deg);
+  animation: none;
+}
+
+.fab-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fab-item {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #3a3a3a;
+  color: #DDD;
+  border: 2px solid #4a4a4a;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(10px) scale(0.8);
+  animation: fabItemIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  transition: background 0.15s, transform 0.15s, border-color 0.15s;
+}
+
+.fab-item:nth-child(1) { animation-delay: 0ms; }
+.fab-item:nth-child(2) { animation-delay: 60ms; }
+.fab-item:nth-child(3) { animation-delay: 120ms; }
+.fab-item:nth-child(4) { animation-delay: 180ms; }
+
+@keyframes fabItemIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.fab-item:hover {
+  background: #4a4a4a;
+}
+
+.fab-item:active {
+  transform: scale(0.9);
+}
+
+.fab-item.active {
+  background: var(--mode-color, #F2CD37);
+  color: #FFF;
+  border-color: var(--mode-color, #d4b52e);
+  box-shadow: 0 0 10px var(--mode-color-glow, rgba(242, 205, 55, 0.3));
+}
